@@ -56,7 +56,7 @@ export default function DocPage() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [currentChapterIdx, setCurrentChapterIdx] = useState(0);
   const [chapters, setChapters] = useState<Chapter[]>([]);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   useEffect(() => {
     const fetchedDoc = getDocument(docId);
@@ -168,14 +168,13 @@ export default function DocPage() {
         style={{ width: `${scrollProgress}%` }}
       />
 
-      <div className="flex-1 w-full flex justify-center items-start pt-4 sm:pt-8">
-        {/* Left Sidebar - Desktop */}
-        {(showTOC || showChapters) && (
-          <div className="hidden lg:block w-64 sticky top-32 max-h-[calc(100vh-140px)] pr-8 flex-shrink-0">
-            <div className="rounded-2xl border border-white/20 dark:border-white/10 bg-white/40 dark:bg-slate-950/40 backdrop-blur-xl shadow-lg dark:shadow-xl overflow-y-auto h-[calc(100vh-140px)]">
-              <div className="p-6 space-y-8">
+      <div className="flex-1 w-full flex">
+        {/* Desktop Sidebar - Hidden on mobile, shows when sidebarOpen on desktop */}
+        {(showTOC || showChapters) && sidebarOpen && (
+          <div className={`hidden lg:flex lg:flex-col w-56 flex-shrink-0 border-l border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 overflow-y-auto`}>
+            <div className="p-6">
               {showTOC && (
-                <div>
+                <div className="mb-8">
                   <h3 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-4 flex items-center gap-2">
                     <span className="w-1.5 h-4 bg-gradient-to-b from-blue-500 to-blue-600 rounded-sm" />
                     On This Page
@@ -185,7 +184,6 @@ export default function DocPage() {
                       <a
                         key={idx}
                         href={`#${heading.id}`}
-                        onClick={() => setSidebarOpen(false)}
                         className={`block text-sm transition-all duration-200 truncate py-2.5 px-3.5 rounded-lg ${
                           heading.level === 1
                             ? 'text-slate-900 dark:text-slate-50 font-semibold'
@@ -229,7 +227,6 @@ export default function DocPage() {
                           key={chapter.id}
                           onClick={() => {
                             setCurrentChapterIdx(idx);
-                            setSidebarOpen(false);
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
                           className={`w-full text-left px-3.5 py-3 rounded-lg text-sm transition-all duration-200 border-l-4 ${
@@ -246,7 +243,6 @@ export default function DocPage() {
                   </nav>
                 </div>
               )}
-            </div>
             </div>
           </div>
         )}
@@ -324,16 +320,33 @@ export default function DocPage() {
         )}
 
         {/* Main Content */}
-        <div className="flex-1 w-full px-4 py-6 sm:px-6 lg:px-8 flex justify-center">
-          <div className="w-full">
+        <div className="flex-1 min-w-0 min-h-screen flex flex-col items-center px-4 py-6 sm:px-5 lg:px-5 max-w-full">
+          <div className="w-full max-w-5xl">
             {/* Header */}
             <div className="mb-8 pb-8 border-b border-gray-200 dark:border-gray-800">
               <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4 md:mb-6">
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-3">
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-black dark:text-white break-words">
-                      {doc.title}
-                    </h1>
+                    <div className="flex items-center gap-2">
+                      {(showTOC || showChapters) && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => setSidebarOpen(!sidebarOpen)}
+                          className="gap-1 hidden lg:flex p-1.5"
+                          title={sidebarOpen ? "Hide navigation" : "Show navigation"}
+                        >
+                          {sidebarOpen ? (
+                            <ChevronRight className="w-5 h-5" />
+                          ) : (
+                            <ChevronLeft className="w-5 h-5" />
+                          )}
+                        </Button>
+                      )}
+                      <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-black dark:text-white break-words">
+                        {doc.title}
+                      </h1>
+                    </div>
                     {isMerged && (
                       <Badge variant="primary" className="text-xs whitespace-nowrap">
                         <BookOpen className="w-3 h-3 mr-1" />
@@ -372,12 +385,12 @@ export default function DocPage() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex gap-2 flex-shrink-0 w-full sm:w-auto">
+                <div className="flex gap-2 flex-shrink-0 w-full sm:w-auto justify-end">
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={copyShareLink}
-                    className="gap-2 flex-1 sm:flex-none text-xs sm:text-sm"
+                    className="gap-2 text-xs sm:text-sm"
                   >
                     {copiedLink ? (
                       <>
