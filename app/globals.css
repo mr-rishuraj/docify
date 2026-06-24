@@ -1,26 +1,119 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-50;
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Modern SaaS Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold dark:text-gray-50;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    @apply text-3xl sm:text-4xl lg:text-5xl text-gray-900;
+  }
+
+  h2 {
+    @apply text-2xl sm:text-3xl text-gray-900;
+  }
+
+  h3 {
+    @apply text-xl sm:text-2xl text-gray-900;
+  }
+
+  p {
+    @apply text-gray-700 dark:text-gray-300 leading-relaxed;
+  }
+
+  /* Code blocks */
+  code {
+    font-family: var(--font-mono), monospace;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Smooth Transitions */
+button,
+a {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* Custom Scrollbar - Modern Style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #4b5563;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d1d5db;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #6b7684;
+}
+
+/* Input focus states - modern style */
+input:focus,
+textarea:focus {
+  outline: 2px solid #000;
+  outline-offset: 0;
+}
+
+.dark input:focus,
+.dark textarea:focus {
+  outline: 2px solid #fff;
+  outline-offset: 0;
+}
+
+/* Prose styling for markdown */
+.prose {
+  font-family: var(--font-sans);
+}
+
+.dark .prose {
+  --tw-prose-body: rgb(209 213 219);
+  --tw-prose-headings: rgb(243 244 246);
+  --tw-prose-links: rgb(96 165 250);
+  --tw-prose-code: rgb(229 231 235);
+  --tw-prose-pre-bg: rgb(17 24 39);
+  --tw-prose-borders: rgb(55 65 81);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+}
+
+/* Card styling with dark mode */
+.dark {
+  --tw-bg-opacity: 1;
 }
