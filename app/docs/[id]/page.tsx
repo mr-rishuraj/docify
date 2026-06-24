@@ -324,8 +324,8 @@ export default function DocPage() {
         )}
 
         {/* Main Content */}
-        <div className="w-full flex-1 px-4 py-6 sm:px-8">
-          <div className="mx-auto w-full max-w-3xl">
+        <div className="w-full flex-1 px-4 py-6 sm:px-6 lg:px-12">
+          <div className="w-full">
             {/* Header */}
             <div className="mb-8 pb-8 border-b border-gray-200 dark:border-gray-800">
               <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4 md:mb-6">
