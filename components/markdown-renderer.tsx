@@ -16,10 +16,10 @@ interface MarkdownRendererProps {
 }
 
 const themeClasses = {
-  notion: 'w-full px-4 sm:px-6',
-  medium: 'w-full px-4 sm:px-6',
-  documentation: 'w-full px-4 sm:px-6',
-  minimal: 'w-full px-4 sm:px-6 text-sm',
+  notion: 'max-w-2xl w-full px-4 sm:px-6',
+  medium: 'max-w-3xl w-full px-4 sm:px-6',
+  documentation: 'max-w-4xl w-full px-4 sm:px-6',
+  minimal: 'max-w-2xl w-full px-4 sm:px-6 text-sm',
 };
 
 export function MarkdownRenderer({ content, theme }: MarkdownRendererProps) {
