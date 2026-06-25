@@ -16,9 +16,9 @@ export default function Home() {
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-black">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-black dark:text-white">
               Turn Your Documents Into{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
+              <span className="text-blue-600 dark:text-blue-400 font-black">
                 Stunning Websites
               </span>
             </h1>
